@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Diagnostic Engine | Premium Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="card">
+            <h1>Adaptive <span class="gradient-text">Diagnostic</span></h1>
+            <p>Determine your proficiency with AI-driven item response theory.</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Enter your name" autocomplete="off">
+            </div>
+            <button id="start-btn" class="primary-btn">Begin Assessment</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="quiz-header">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="stats">
+                    <span id="question-number">Question 1/10</span>
+                    <span id="current-ability">Ability: 0.50</span>
+                </div>
+            </div>
+            
+            <div id="question-container">
+                <div class="topic-badge" id="question-topic">Topic</div>
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+            
+            <div class="feedback hidden" id="feedback">
+                <button id="next-btn" class="primary-btn">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="card hidden">
+            <h1>Assessment <span class="gradient-text">Complete</span></h1>
+            <div class="results-layout">
+                <div class="chart-container">
+                    <canvas id="abilityChart"></canvas>
+                </div>
+                <div class="insights">
+                    <h3>Final Ability: <span id="final-ability" class="highlight">0.00</span></h3>
+                    <div id="study-plan" class="study-plan">
+                        <p>Generating your personalized study plan...</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="location.reload()" class="secondary-btn">Try Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
